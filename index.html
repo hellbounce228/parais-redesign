@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parais</title>
+  <style>
+* { box-sizing:border-box; }
+body { margin:0; background:#eee; }
+.gallery {
+  min-height:100vh; min-height:100svh; width:min(100% - 32px,1480px); margin-inline:auto;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-content:center;
+  gap:12px; padding-block:16px;
+}
+.preview { position:relative; aspect-ratio:1.16; overflow:hidden; border:1px solid #d3d3d3; background:#fff; }
+.preview iframe { position:absolute; inset:0; width:320%; height:320%; border:0; transform:scale(.3125); transform-origin:top left; pointer-events:none; }
+.preview a { position:absolute; inset:0; }
+.preview:hover { border-color:#515151; }
+.preview a:focus-visible { outline:3px solid #2863c7; outline-offset:-3px; }
+@media (max-width:860px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:570px) { .gallery { grid-template-columns:minmax(0,1fr); align-content:start; } }
+</style>
+</head>
+<body>
+  <main class="gallery" aria-label="Макеты Parais">
+    <div class="preview">
+      <iframe src="panorama/index.html" title="Предпросмотр" tabindex="-1" aria-hidden="true" sandbox></iframe>
+      <a href="panorama/index.html" aria-label="Открыть макет «Панорама»"></a>
+    </div>
+    <div class="preview">
+      <iframe src="basalt/index.html" title="Предпросмотр" tabindex="-1" aria-hidden="true" sandbox></iframe>
+      <a href="basalt/index.html" aria-label="Открыть макет «Базальт»"></a>
+    </div>
+    <div class="preview">
+      <iframe src="glacier/index.html" title="Предпросмотр" tabindex="-1" aria-hidden="true" sandbox></iframe>
+      <a href="glacier/index.html" aria-label="Открыть макет «Ледник»"></a>
+    </div>
+  </main>
+</body>
+</html>
