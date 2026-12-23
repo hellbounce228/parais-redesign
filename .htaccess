@@ -1,0 +1,10 @@
+DirectoryIndex index.html index.htm
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/reference/index\.php$ /reference/index.html
+  RedirectMatch 301 ^/photo(?:/.*)?$ /gallery.html
+  RedirectMatch 301 ^/lauga_villa_gallery(?:/.*)?$ /accommodationIc.htm
+  RedirectMatch 302 ^/ayda/ayda\.php$ /Sitetree.htm
+  RedirectMatch 301 ^/toures\.htm$ /tourIceland.htm
+</IfModule>
