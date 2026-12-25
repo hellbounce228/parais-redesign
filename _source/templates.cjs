@@ -62,7 +62,7 @@ function render(page, site) {
     title, home: 'Heim', tours: 'Þjónusta', gallery: 'Myndasafn', button: 'Hafa samband'
   } : dictionary[lang];
   const photo = (key, alt = captions[key], eager = false) =>
-    `<img src="${esc(encodeURI(url(site.media[key] || site.media.waterfall)))}" alt="${esc(alt || '')}" ${eager ? 'fetchpriority="high"' : 'loading="eager"'} decoding="auto">`;
+    `<img src="${esc(encodeURI(url(site.media[key])))}" alt="${esc(alt || '')}" ${eager ? 'fetchpriority="high"' : 'loading="eager"'} decoding="auto">`;
   const link = (path, text, type = 'text-link') =>
     `<a class="${type}" href="${esc(path)}">${esc(text)}</a>`;
   const brand = `<a class="brand" href="${url(t ? file : 'index.html')}" aria-label="Parais Iceland">${logo}</a>`;
@@ -169,7 +169,7 @@ function render(page, site) {
     return `${hero()}
     ${cards(trips.slice(0,3), 'Популярные маршруты', { more: true })}
     <section class="story wrap">
-      <div class="story-image">${photo('coast')}${photo('puffins')}</div>
+      <div class="story-image">${photo('arch')}${photo('puffins')}</div>
       <div class="story-copy">
         <p class="overline">О нас</p>
         <h2>Исландия -<br>наш дом</h2>
@@ -185,7 +185,7 @@ function render(page, site) {
         ${[[nav[1][0],'Экскурсии на один день'],['routes/Familyin%20Iceland.htm','Поездки с детьми'],
            [nav[3][0],'Активный отдых'],[nav[4][0],'Где остановиться'],[nav[6][0],'Что взять в дорогу']].map(([href, label]) => link(url(href), label, 'line-link')).join('')}
       </div>
-      <a class="gallery-teaser" href="${url(gallery)}">${photo('lagoon')}
+      <a class="gallery-teaser" href="${url(gallery)}">${photo('highlands')}
         <span>${icon('photo')} Фотогалерея</span>
       </a>
     </section>
@@ -210,7 +210,7 @@ function render(page, site) {
 
   function cover() {
     return `<div class="cover wrap">
-      ${photo(image, '', true)}<div><p class="overline">${trip ? esc(trip.kind) : 'Parais Iceland'}</p>
+      <div class="cover-photo">${photo(image, '', true)}</div><div><p class="overline">${trip ? esc(trip.kind) : 'Parais Iceland'}</p>
       <h1>${esc(title)}</h1>
       ${trip ? `<p class="duration">${icon('time')} ${trip.duration} · <span class="trip-season">${trip.season}</span><a class="mobile-price" href="#price">${esc(trip.price)}</a></p>` : ''}</div>
     </div>`;
@@ -252,7 +252,7 @@ function render(page, site) {
       <dialog id="viewer" aria-label="Просмотр фотографий">
         <button class="circle" data-close aria-label="Закрыть">${icon('close')}</button>
         <button class="photo-step" data-step="-1" aria-label="Предыдущая фотография">Назад</button>
-        <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+        <figure><div class="viewer-photo"><img alt=""></div><figcaption aria-live="polite"></figcaption></figure>
         <button class="photo-step" data-step="1" aria-label="Следующая фотография">Далее</button>
       </dialog>
     </section>${inquiry()}`;
@@ -345,7 +345,7 @@ function render(page, site) {
       <div class="section-title"><h2>${t.tours}</h2>
         ${link(url('contactes/paraisGuides.htm') + (lang === 'fr' ? '#frenchAd' : '#english'),lang === 'fr' ? 'Nos guides' : 'Our guides')}
       </div><div class="trip-grid">
-      ${t.sections.map(([name, copy], i) => `<article class="trip"><div class="trip-photo">${photo(['geyser','coast','road'][i], '')}</div><h3>${name}</h3><p>${copy}</p>${link('mailto:' + email + '?subject=' + encodeURIComponent(name), t.button, 'text-link')}</article>`).join('')}
+      ${t.sections.map(([name, copy], i) => `<article class="trip"><div class="trip-photo">${photo(['thermal','coast','road'][i], '')}</div><h3>${name}</h3><p>${copy}</p>${link('mailto:' + email + '?subject=' + encodeURIComponent(name), t.button, 'text-link')}</article>`).join('')}
     </div></section>`;
   }
 

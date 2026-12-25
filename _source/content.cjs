@@ -19,10 +19,10 @@ const nav = [
 ];
 
 const slides = [
-  ['waterfall', 'Водопад Хауифосс', 'Юг Исландии'],
-  ['road', 'Дорога через долину', 'Исландия'],
-  ['geyser', 'Гейзер Строккюр', 'Долина Хёйкадалюр'],
-  ['aurora', 'Северное сияние', 'Юг Исландии']
+  ['waterfall', 'Водопад Скоугафосс', 'Юг Исландии'],
+  ['fjord', 'Эскифьордюр', 'Восточные фьорды'],
+  ['highlands', 'Ландманналёйгар', 'Высокогорье'],
+  ['aurora', 'Северное сияние', 'Исландия']
 ];
 
 const trips = [
@@ -53,7 +53,7 @@ const trips = [
     documents: ['routes/tur_vokrug_islandii_8dnej.pdf', 'routes/Panorama_tur_vokrug_islandii_14dnej.pdf']
   },
   {
-    slug: 'golden-circle', title: 'Золотое кольцо', image: 'geyser',
+    slug: 'golden-circle', title: 'Золотое кольцо', image: 'thermal',
     duration: 'Около 8 часов', season: 'Круглый год', kind: 'Экскурсия',
     price: 'от 90 €',
     terms: [
@@ -71,7 +71,7 @@ const trips = [
     program: 'guides/guidesP3.htm#golden-circle', linkLabel: 'Золотое кольцо и другие экскурсии'
   },
   {
-    slug: 'glaciers', title: 'К вулканам и айсбергам', image: 'ice',
+    slug: 'glaciers', title: 'К вулканам и айсбергам', image: 'svartifoss',
     duration: '5-8 дней', season: 'Круглый год', kind: 'Фототур',
     price: 'от 1 200 €',
     terms: [
